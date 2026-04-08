@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veracruz historias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+      --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem;
+      --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #6d6b66;
+      --color-text-faint: #9b9993;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #cedcd8;
+      --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 10px 30px rgba(0,0,0,.10);
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Work Sans', system-ui, sans-serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #201f1d;
+      --color-border: #393836;
+      --color-divider: #262523;
+      --color-text: #cdccca;
+      --color-text-muted: #9d9b96;
+      --color-text-faint: #6f6d68;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #227f8b;
+      --color-primary-highlight: #313b3b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2);
+      --shadow-md: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 35%),
+        linear-gradient(180deg, var(--color-bg), var(--color-surface));
+      color: var(--color-text);
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+    }
+    a, button { transition: .18s ease; }
+    button { font: inherit; border: none; background: none; cursor: pointer; }
+    .skip-link {
+      position: absolute; left: -9999px; top: var(--space-4);
+      background: var(--color-primary); color: white; padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+    }
+    .skip-link:focus { left: var(--space-4); }
+    .shell {
+      width: min(100%, 860px);
+      background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: var(--space-4); padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--color-divider);
+      background: color-mix(in srgb, var(--color-surface-2) 85%, transparent);
+    }
+    .brand { display: flex; align-items: center; gap: var(--space-3); }
+    .logo { width: 2.25rem; height: 2.25rem; color: var(--color-primary); }
+    .brand-text small { display: block; color: var(--color-text-muted); font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; }
+    .brand-text strong { display: block; font-size: var(--text-sm); }
+    .theme-toggle {
+      min-width: 44px; min-height: 44px; display: grid; place-items: center;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-2);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      color: var(--color-text);
+    }
+    main { padding: clamp(var(--space-6), 4vw, var(--space-12)); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: var(--space-5);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      line-height: 1;
+      margin-bottom: var(--space-4);
+      max-width: 12ch;
+    }
+    .lead {
+      color: var(--color-text-muted);
+      max-width: 62ch;
+      margin-bottom: var(--space-8);
+    }
+    .card {
+      background: var(--color-surface-2);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-xl);
+      padding: clamp(var(--space-5), 3vw, var(--space-8));
+      display: grid; gap: var(--space-5);
+      content-visibility: auto;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+      color: var(--color-primary); font-size: var(--text-xs); font-weight: 700;
+    }
+    .role {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .story {
+      font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+      line-height: 1.45;
+      max-width: 34ch;
+    }
+    .story p + p { margin-top: var(--space-3); }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+      border-color: var(--color-primary);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+    }
+    .footer-note {
+      margin-top: var(--space-8);
+      color: var(--color-text-faint);
+      font-size: var(--text-sm);
+      max-width: 58ch;
+    }
+    @media (max-width: 640px) {
+      .topbar { align-items: flex-start; }
+      h1 { max-width: 10ch; }
+      .story { font-size: 1.125rem; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Veracruz historias">
+        <svg class="logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 18C10 13.5817 13.5817 10 18 10H46C50.4183 10 54 13.5817 54 18V46C54 50.4183 50.4183 54 46 54H18C13.5817 54 10 50.4183 10 46V18Z" stroke="currentColor" stroke-width="3"/>
+          <path d="M20 20L32 44L44 20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="3" fill="currentColor"/>
+        </svg>
+        <div class="brand-text">
+          <small>Barrio Veracruz</small>
+          <strong>100 historias posibles</strong>
+        </div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema"></button>
+    </header>
+
+    <main id="contenido">
+      <div class="eyebrow">Centro de Bogotá</div>
+      <h1>Una voz distinta aparece cada vez que cargas la página.</h1>
+      <p class="lead">Veracruz es un barrio de la UPZ Las Nieves, en la localidad de Santa Fe, dentro del centro tradicional de Bogotá. Este experimento narrativo toma 100 roles sociales posibles del territorio y muestra uno aleatoriamente en cada carga.</p>
+
+      <section class="card" aria-live="polite">
+        <div class="meta">
+          <span class="pill" id="contador">Historia 1 de 100</span>
+          <span class="pill" id="categoria">Rol social</span>
+        </div>
+        <h2 class="role" id="rol">Rol</h2>
+        <div class="story" id="historia"></div>
+        <div class="actions">
+          <button class="btn btn-primary" id="otra">Mostrar otra historia</button>
+          <button class="btn btn-secondary" id="copiar">Copiar historia</button>
+        </div>
+      </section>
+
+      <p class="footer-note">Cada relato está escrito en segunda persona, con tres frases cortas: presente, pasado y futuro deseado. Si recargas, aparecerá otra combinación del archivo de 100 roles.</p>
+    </main>
+  </div>
+
+  <script>
+    const historias = [
+      { rol: "vendedor ambulante", presente: "Eres un vendedor ambulante y armas tu carrito de tintos mientras saludas habituales del centro.", pasado: "Antes trabajabas en una fábrica cerrada tras recortes.", futuro: "Sueñas con un local propio." },
+      { rol: "policía de cuadrante", presente: "Eres un policía de cuadrante y recorres calles vigilando hurtos y mediando conflictos.", pasado: "Antes eras cadete con ideales de servicio.", futuro: "Quieres proteger mejor tu comunidad." },
+      { rol: "habitante de calle", presente: "Eres un habitante de calle y duermes bajo aleros recolectando reciclaje para sobrevivir.", pasado: "Antes vivías con tu familia hasta perder el empleo.", futuro: "Deseas reconstruir tu vida." },
+      { rol: "comerciante formal", presente: "Eres un comerciante formal y abres tu local organizando mercancía cada mañana.", pasado: "Antes fuiste empleado despedido sin liquidación.", futuro: "Buscas estabilidad económica duradera." },
+      { rol: "estudiante universitario", presente: "Eres un estudiante universitario y cruzas el barrio observando contrastes sociales diarios.", pasado: "Antes eras escolar con dudas sobre tu futuro.", futuro: "Aspiras a graduarte pronto." },
+      { rol: "reciclador", presente: "Eres un reciclador y empujas carreta clasificando materiales en calles congestionadas.", pasado: "Antes hiciste múltiples oficios informales sin estabilidad.", futuro: "Quieres reconocimiento y mejores ingresos." },
+      { rol: "mesero", presente: "Eres un mesero y sirves almuerzos rápidos en jornadas intensas del centro.", pasado: "Antes buscabas empleo durante meses sin éxito.", futuro: "Sueñas con abrir restaurante." },
+      { rol: "migrante venezolano", presente: "Eres un migrante venezolano y trabajas mientras envías dinero a tu familia.", pasado: "Antes dejaste tu país por una crisis económica profunda.", futuro: "Esperas estabilidad aquí." },
+      { rol: "artista callejero", presente: "Eres un artista callejero y cantas en esquinas tocando guitarra para vivir.", pasado: "Antes practicabas en casa sin público ni ingresos.", futuro: "Quieres vivir del arte." },
+      { rol: "taxista", presente: "Eres un taxista y recoges pasajeros navegando tráfico complejo diariamente.", pasado: "Antes alternabas trabajos informales sin ingresos fijos.", futuro: "Buscas mejores ganancias." },
+      { rol: "vendedora de lotería", presente: "Eres una vendedora de lotería y ofreces números con esperanza en la calle.", pasado: "Antes vendías dulces sin clientela fija.", futuro: "Esperas un golpe de suerte." },
+      { rol: "administrador", presente: "Eres un administrador y gestionas un edificio resolviendo conflictos diarios.", pasado: "Antes eras asistente con pocas responsabilidades.", futuro: "Quieres crecer profesionalmente." },
+      { rol: "mototaxista", presente: "Eres un mototaxista y transportas pasajeros evitando controles en calles caóticas.", pasado: "Antes estuviste desempleado largos meses.", futuro: "Buscas formalizar tu trabajo." },
+      { rol: "guía informal", presente: "Eres un guía informal y cuentas historias del barrio a visitantes curiosos.", pasado: "Antes estudiabas historia sin poder graduarte.", futuro: "Quieres certificarte." },
+      { rol: "vendedora de minutos", presente: "Eres una vendedora de minutos y conectas personas desde un pequeño puesto.", pasado: "Antes tenías negocio que quebró por deudas.", futuro: "Buscas estabilidad diaria." },
+      { rol: "empleado bancario", presente: "Eres un empleado bancario y atiendes clientes en constante movimiento financiero.", pasado: "Antes eras estudiante con dificultades económicas.", futuro: "Aspiras a ascender." },
+      { rol: "panadero", presente: "Eres un panadero y horneas desde madrugada para abastecer el barrio.", pasado: "Antes aprendías el oficio con un maestro local.", futuro: "Quieres expandir tu negocio." },
+      { rol: "lavador de carros", presente: "Eres un lavador de carros y trabajas en la calle negociando cada servicio.", pasado: "Antes hacías trabajos ocasionales sin continuidad.", futuro: "Buscas ingresos constantes." },
+      { rol: "vigilante", presente: "Eres un vigilante y controlas accesos durante largas jornadas silenciosas.", pasado: "Antes fuiste militar retirado sin opciones claras.", futuro: "Quieres tranquilidad laboral." },
+      { rol: "vendedora de ropa", presente: "Eres una vendedora de ropa y exhibes prendas económicas en la vía pública.", pasado: "Antes reciclaban ropa con tu familia para sobrevivir.", futuro: "Sueñas con tienda propia." },
+      { rol: "mensajero", presente: "Eres un mensajero y recorres calles entregando paquetes con rapidez.", pasado: "Antes buscabas empleo sin experiencia formal.", futuro: "Quieres estabilidad laboral." },
+      { rol: "chef popular", presente: "Eres un chef popular y preparas comida para trabajadores del sector.", pasado: "Antes eras ayudante invisible en cocina ajena.", futuro: "Aspiras a restaurante propio." },
+      { rol: "trabajadora sexual", presente: "Eres trabajadora sexual y negocias servicios en un entorno difícil.", pasado: "Antes migraste sin redes de apoyo ni oportunidades.", futuro: "Deseas seguridad y respeto." },
+      { rol: "librero informal", presente: "Eres un librero informal y vendes libros usados en el espacio público.", pasado: "Antes coleccionabas textos rescatados de la basura.", futuro: "Quieres una librería." },
+      { rol: "fotógrafo callejero", presente: "Eres fotógrafo callejero y capturas momentos del barrio para sobrevivir.", pasado: "Antes practicabas con una cámara prestada.", futuro: "Sueñas con estudio propio." },
+      { rol: "barbero", presente: "Eres barbero y atiendes clientes escuchando historias del sector.", pasado: "Antes eras aprendiz sin salario fijo.", futuro: "Buscas expandir clientela." },
+      { rol: "conductor de bus", presente: "Eres conductor de bus y transportas pasajeros en rutas exigentes.", pasado: "Antes eras ayudante mal remunerado.", futuro: "Quieres mejores condiciones." },
+      { rol: "vendedora de empanadas", presente: "Eres vendedora de empanadas y cocinas desde temprano para vender.", pasado: "Antes preparabas comida en casa para vecinos.", futuro: "Sueñas con negocio grande." },
+      { rol: "profesor", presente: "Eres profesor y enseñas reflexionando sobre la ciudad que habitas.", pasado: "Antes eras estudiante con vocación incierta.", futuro: "Quieres impactar más vidas." },
+      { rol: "diseñador freelance", presente: "Eres diseñador freelance y trabajas desde cafés observando la ciudad.", pasado: "Antes eras empleado en oficina rígida.", futuro: "Buscas independencia total." },
+      { rol: "técnico de celulares", presente: "Eres técnico de celulares y reparas equipos en un pequeño local.", pasado: "Antes aprendiste viendo tutoriales y practicando con equipos dañados.", futuro: "Quieres certificarte." },
+      { rol: "vendedor de dulces", presente: "Eres vendedor de dulces y recorres calles ofreciendo productos económicos.", pasado: "Antes hacías mandados para sobrevivir.", futuro: "Sueñas con negocio propio." },
+      { rol: "guardia de tránsito", presente: "Eres guardia de tránsito y regulas movilidad en cruces caóticos.", pasado: "Antes eras auxiliar con tareas menores.", futuro: "Buscas ascenso." },
+      { rol: "pintor", presente: "Eres pintor y renuevas fachadas deterioradas del barrio.", pasado: "Antes eras ayudante sin reconocimiento.", futuro: "Quieres proyectos grandes." },
+      { rol: "gestor cultural", presente: "Eres gestor cultural y organizas eventos en espacios urbanos.", pasado: "Antes hacías actividades pequeñas sin apoyo institucional.", futuro: "Buscas mayor impacto." },
+      { rol: "enfermero", presente: "Eres enfermero y atiendes pacientes en situaciones críticas.", pasado: "Antes eras practicante con jornadas extenuantes.", futuro: "Quieres especializarte." },
+      { rol: "abogado", presente: "Eres abogado y gestionas casos en medio del movimiento urbano.", pasado: "Antes eras estudiante con limitaciones económicas.", futuro: "Buscas reconocimiento." },
+      { rol: "florista", presente: "Eres florista y vendes arreglos en calles concurridas.", pasado: "Antes cultivabas flores en un terreno familiar.", futuro: "Quieres expandir ventas." },
+      { rol: "programador", presente: "Eres programador y trabajas remoto observando la vida del centro.", pasado: "Antes aprendías de forma autodidacta sin guía.", futuro: "Aspiras a gran empresa." },
+      { rol: "psicóloga", presente: "Eres psicóloga y acompañas procesos emocionales de tus pacientes.", pasado: "Antes estudiabas teoría sin experiencia práctica.", futuro: "Buscas ayudar más personas." },
+      { rol: "fotocopiador", presente: "Eres fotocopiador y reproduces documentos para estudiantes y trabajadores del centro.", pasado: "Antes trabajabas informalmente cargando mercancías pesadas.", futuro: "Quieres un negocio estable." },
+      { rol: "bicitaxista", presente: "Eres bicitaxista y transportas pasajeros pedaleando entre calles congestionadas.", pasado: "Antes caminabas buscando empleo sin éxito.", futuro: "Sueñas con un vehículo propio." },
+      { rol: "vendedor de cigarrillos", presente: "Eres vendedor de cigarrillos y ofreces unidades sueltas en esquinas transitadas.", pasado: "Antes vendías dulces con bajas ganancias.", futuro: "Quieres ingresos mejores." },
+      { rol: "electricista", presente: "Eres electricista y reparas instalaciones en locales y viviendas antiguas.", pasado: "Antes aprendías como ayudante sin pago fijo.", futuro: "Buscas contratos grandes." },
+      { rol: "plomero", presente: "Eres plomero y solucionas fugas y daños en edificios del centro.", pasado: "Antes acompañabas a un maestro sin experiencia propia.", futuro: "Quieres empresa propia." },
+      { rol: "estilista", presente: "Eres estilista y atiendes clientes siguiendo tendencias en tu salón.", pasado: "Antes practicabas con familiares en casa.", futuro: "Sueñas con salón grande." },
+      { rol: "conserje", presente: "Eres conserje y mantienes orden y limpieza en un edificio concurrido.", pasado: "Antes hacías oficios varios sin estabilidad.", futuro: "Buscas seguridad laboral." },
+      { rol: "estudiante escolar", presente: "Eres estudiante escolar y atraviesas el barrio observando múltiples realidades.", pasado: "Antes aprendías en casa con recursos limitados.", futuro: "Quieres ir a universidad." },
+      { rol: "vendedor de café", presente: "Eres vendedor de café y sirves bebidas calientes en mañanas agitadas.", pasado: "Antes trabajabas en empleos informales sin rumbo.", futuro: "Sueñas con cafetería." },
+      { rol: "activista", presente: "Eres activista y organizas personas para enfrentar problemáticas del barrio.", pasado: "Antes veías injusticias sin saber cómo actuar.", futuro: "Quieres transformar comunidad." },
+      { rol: "zapatero", presente: "Eres zapatero y reparas calzado manteniendo un oficio tradicional vivo.", pasado: "Antes aprendías el oficio con herramientas prestadas.", futuro: "Buscas mantener tradición." },
+      { rol: "cajero", presente: "Eres cajero y gestionas pagos en un comercio del centro.", pasado: "Antes eras auxiliar con tareas básicas.", futuro: "Aspiras a ascender." },
+      { rol: "arquitecto", presente: "Eres arquitecto y analizas edificios proyectando nuevas intervenciones urbanas.", pasado: "Antes estudiabas largas horas sin experiencia práctica.", futuro: "Quieres transformar ciudad." },
+      { rol: "repartidor", presente: "Eres repartidor y entregas pedidos recorriendo rutas extensas diariamente.", pasado: "Antes buscabas ingresos sin oportunidades claras.", futuro: "Sueñas con estabilidad." },
+      { rol: "vendedora de frutas", presente: "Eres vendedora de frutas y organizas productos frescos en la calle.", pasado: "Antes ayudabas a tu familia en cultivos rurales.", futuro: "Quieres negocio propio." },
+      { rol: "ingeniero", presente: "Eres ingeniero y supervisas obras en medio del entorno urbano.", pasado: "Antes estudiabas con esfuerzo y pocos recursos.", futuro: "Buscas grandes proyectos." },
+      { rol: "barrendero", presente: "Eres barrendero y limpias calles aportando al orden del espacio público.", pasado: "Antes hacías trabajos temporales sin continuidad.", futuro: "Quieres estabilidad." },
+      { rol: "guía religioso", presente: "Eres guía religioso y acompañas espiritualmente a personas del barrio.", pasado: "Antes participabas como creyente sin liderazgo.", futuro: "Buscas comunidad fuerte." },
+      { rol: "comerciante tecnológico", presente: "Eres comerciante tecnológico y vendes dispositivos en un pequeño local.", pasado: "Antes ofrecías productos básicos sin especialización.", futuro: "Quieres expandir catálogo." },
+      { rol: "decorador", presente: "Eres decorador y transformas espacios comerciales del centro.", pasado: "Antes experimentabas sin clientes formales.", futuro: "Buscas reconocimiento." },
+      { rol: "mecánico", presente: "Eres mecánico y reparas vehículos en un taller urbano.", pasado: "Antes aprendías observando a otros sin herramientas propias.", futuro: "Sueñas con taller propio." },
+      { rol: "influencer", presente: "Eres influencer y registras la vida del barrio en redes sociales.", pasado: "Antes consumías contenido sin producir.", futuro: "Buscas crecer audiencia." },
+      { rol: "costurera", presente: "Eres costurera y confeccionas prendas desde tu espacio de trabajo.", pasado: "Antes aprendías con retazos en casa.", futuro: "Quieres marca propia." },
+      { rol: "traductor", presente: "Eres traductor y ayudas a turistas a comunicarse en el centro.", pasado: "Antes estudiabas idiomas sin práctica real.", futuro: "Buscas clientes globales." },
+      { rol: "panadero nocturno", presente: "Eres panadero nocturno y trabajas mientras la ciudad duerme preparando productos.", pasado: "Antes eras aprendiz sin ingresos propios.", futuro: "Quieres negocio propio." },
+      { rol: "guardia nocturno", presente: "Eres guardia nocturno y vigilas calles silenciosas previniendo delitos.", pasado: "Antes trabajabas de día con mayor desgaste.", futuro: "Buscas tranquilidad." },
+      { rol: "músico urbano", presente: "Eres músico urbano y interpretas canciones en espacios públicos.", pasado: "Antes practicabas solo sin audiencia.", futuro: "Sueñas con reconocimiento." },
+      { rol: "chef internacional", presente: "Eres chef internacional y introduces sabores globales en el barrio.", pasado: "Antes aprendías recetas sin acceso a ingredientes variados.", futuro: "Quieres restaurante destacado." },
+      { rol: "emprendedor social", presente: "Eres emprendedor social y desarrollas soluciones para tu comunidad.", pasado: "Antes identificabas problemas sin recursos para actuar.", futuro: "Buscas impacto real." },
+      { rol: "historiador", presente: "Eres historiador y documentas cambios del barrio a lo largo del tiempo.", pasado: "Antes investigabas sin acceso a archivos completos.", futuro: "Quieres publicar libros." },
+      { rol: "diseñador gráfico", presente: "Eres diseñador gráfico y produces piezas visuales para negocios locales.", pasado: "Antes eras estudiante explorando herramientas básicas.", futuro: "Buscas grandes clientes." },
+      { rol: "actor callejero", presente: "Eres actor callejero y interpretas personajes frente a transeúntes.", pasado: "Antes practicabas teatro sin escenarios.", futuro: "Sueñas con escenarios grandes." },
+      { rol: "investigador", presente: "Eres investigador y analizas dinámicas sociales del territorio.", pasado: "Antes estudiabas datos sin contacto con campo.", futuro: "Buscas generar conocimiento." },
+      { rol: "periodista", presente: "Eres periodista y narras historias del barrio desde sus calles.", pasado: "Antes eras aprendiz sin voz propia.", futuro: "Quieres contar historias relevantes." },
+      { rol: "fotoperiodista", presente: "Eres fotoperiodista y capturas imágenes del entorno urbano cambiante.", pasado: "Antes tomabas fotos sin propósito claro.", futuro: "Buscas impacto social." },
+      { rol: "programador educativo", presente: "Eres programador educativo y creas herramientas digitales para aprendizaje.", pasado: "Antes aprendías código de forma autodidacta.", futuro: "Quieres innovar educación." },
+      { rol: "agricultor urbano", presente: "Eres agricultor urbano y cultivas en espacios reducidos del centro.", pasado: "Antes sembrabas a pequeña escala sin apoyo.", futuro: "Buscas expandir producción." },
+      { rol: "bartender", presente: "Eres bartender y preparas bebidas en ambientes nocturnos activos.", pasado: "Antes eras mesero sin especialización.", futuro: "Quieres bar propio." },
+      { rol: "profesor de idiomas", presente: "Eres profesor de idiomas y enseñas lenguas a personas diversas.", pasado: "Antes aprendías idiomas sin oportunidades laborales.", futuro: "Buscas más estudiantes." },
+      { rol: "diseñador industrial", presente: "Eres diseñador industrial y desarrollas objetos útiles para contextos urbanos.", pasado: "Antes eras estudiante con ideas sin prototipos.", futuro: "Quieres crear productos útiles." },
+      { rol: "urbanista", presente: "Eres urbanista y analizas el barrio proponiendo mejoras territoriales.", pasado: "Antes estudiabas ciudad desde la teoría.", futuro: "Buscas transformarla." },
+      { rol: "economista", presente: "Eres economista y observas flujos comerciales del centro diariamente.", pasado: "Antes analizabas modelos sin contexto real.", futuro: "Quieres influir decisiones." },
+      { rol: "carpintero", presente: "Eres carpintero y construyes muebles en un taller pequeño.", pasado: "Antes eras aprendiz sin herramientas propias.", futuro: "Sueñas con taller propio." },
+      { rol: "ilustrador", presente: "Eres ilustrador y dibujas escenas del barrio constantemente.", pasado: "Antes dibujabas sin mostrar tu trabajo.", futuro: "Quieres vivir del arte." },
+      { rol: "curador", presente: "Eres curador y organizas exposiciones conectando artistas y comunidad.", pasado: "Antes gestionabas muestras pequeñas sin apoyo.", futuro: "Buscas reconocimiento cultural." },
+      { rol: "bibliotecario", presente: "Eres bibliotecario y promueves lectura en medio del ruido urbano.", pasado: "Antes eras lector sin acceso a libros variados.", futuro: "Quieres fomentar lectura." },
+      { rol: "mediador", presente: "Eres mediador y resuelves conflictos entre vecinos del sector.", pasado: "Antes observabas tensiones sin intervenir.", futuro: "Buscas armonía social." },
+      { rol: "consultor", presente: "Eres consultor y asesoras negocios del barrio en crecimiento.", pasado: "Antes trabajabas en empresa sin autonomía.", futuro: "Quieres independencia." },
+      { rol: "DJ", presente: "Eres DJ y mezclas música en espacios nocturnos del centro.", pasado: "Antes practicabas en casa sin público.", futuro: "Sueñas con escenarios grandes." },
+      { rol: "guía patrimonial", presente: "Eres guía patrimonial y explicas historia del barrio a visitantes.", pasado: "Antes estudiabas historia sin aplicación práctica.", futuro: "Buscas preservar memoria." },
+      { rol: "técnico de redes", presente: "Eres técnico de redes y instalas internet en edificios del sector.", pasado: "Antes aprendías sistemas con recursos limitados.", futuro: "Quieres empresa propia." },
+      { rol: "editor de video", presente: "Eres editor de video y produces contenido sobre la vida urbana.", pasado: "Antes practicabas con proyectos personales.", futuro: "Buscas grandes proyectos." },
+      { rol: "diseñador UX", presente: "Eres diseñador UX y analizas experiencias digitales desde lo urbano.", pasado: "Antes estudiabas diseño sin casos reales.", futuro: "Quieres mejorar experiencias." },
+      { rol: "sociólogo", presente: "Eres sociólogo y investigas comportamientos sociales del barrio.", pasado: "Antes analizabas teoría sin trabajo de campo.", futuro: "Buscas impacto social." },
+      { rol: "antropólogo", presente: "Eres antropólogo y documentas prácticas culturales urbanas.", pasado: "Antes estudiabas comunidades desde libros.", futuro: "Quieres documentarlas." },
+      { rol: "publicista", presente: "Eres publicista y desarrollas campañas para negocios locales.", pasado: "Antes eras creativo sin clientes propios.", futuro: "Buscas campañas exitosas." },
+      { rol: "coach laboral", presente: "Eres coach laboral y orientas personas en búsqueda de empleo.", pasado: "Antes enfrentabas desempleo prolongado.", futuro: "Quieres ayudar otros." },
+      { rol: "voluntario", presente: "Eres voluntario y apoyas poblaciones vulnerables del sector.", pasado: "Antes veías necesidades sin actuar.", futuro: "Buscas ayudar más." },
+      { rol: "investigador ambiental", presente: "Eres investigador ambiental y analizas impactos urbanos en el barrio.", pasado: "Antes estudiabas ecosistemas sin contexto urbano.", futuro: "Quieres soluciones sostenibles." },
+      { rol: "líder comunitario", presente: "Eres líder comunitario y organizas vecinos para gestionar recursos locales.", pasado: "Antes participabas sin liderazgo activo.", futuro: "Buscas transformar tu barrio." }
+    ];
+
+    const rolEl = document.getElementById('rol');
+    const historiaEl = document.getElementById('historia');
+    const contadorEl = document.getElementById('contador');
+    const categoriaEl = document.getElementById('categoria');
+    const otraBtn = document.getElementById('otra');
+    const copiarBtn = document.getElementById('copiar');
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    const root = document.documentElement;
+
+    let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+
+    function updateThemeIcon() {
+      themeBtn.innerHTML = theme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+    }
+
+    function pickStory() {
+      const index = Math.floor(Math.random() * historias.length);
+      const item = historias[index];
+      rolEl.textContent = 'Eres ' + (/^(a|e|i|o|u|á|é|í|ó|ú)/i.test(item.rol) ? 'un ' : 'un ') + item.rol;
+      historiaEl.innerHTML = `<p>${item.presente}</p><p>${item.pasado}</p><p>${item.futuro}</p>`;
+      contadorEl.textContent = `Historia ${index + 1} de ${historias.length}`;
+      categoriaEl.textContent = 'Rol social';
+      copiarBtn.disabled = false;
+      copiarBtn.textContent = 'Copiar historia';
+    }
+
+    otraBtn.addEventListener('click', pickStory);
+    copiarBtn.addEventListener('click', async () => {
+      const texto = `${rolEl.textContent}. ${Array.from(historiaEl.querySelectorAll('p')).map(p => p.textContent).join(' ')}`;
+      try {
+        await navigator.clipboard.writeText(texto);
+        copiarBtn.textContent = 'Historia copiada';
+      } catch {
+        copiarBtn.textContent = 'No se pudo copiar';
+      }
+    });
+    themeBtn.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      updateThemeIcon();
+    });
+
+    updateThemeIcon();
+    pickStory();
+  </script>
+</body>
+</html>
